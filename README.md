@@ -1,0 +1,138 @@
+# Facebook Ads Library Scraper
+
+Search the public Meta Ad Library and get advertiser, creative, platform, and date fields. The Python, Node.js, curl, n8n, and MCP examples call [`deepmine/meta-ad-library`](https://apify.com/deepmine/meta-ad-library) on Apify.
+
+**GitHub topics:** `facebook-ads-library-scraper` `meta-ad-library` `facebook-ads-scraper` `ad-intelligence` `mcp-server` `n8n-workflow` `apify-actor` `competitive-intelligence`
+
+## How it works
+
+Compare public ad creatives by advertiser or keyword. The example passes a public Meta Ad Library search URL for protein powder and asks for up to ten ads. Field availability depends on what Meta publishes for the region and ad category.
+
+The three command line examples run the Actor and print its default dataset as a JSON array. Apify stores the results under your account, so you can inspect the dataset later or pass the JSON to another program.
+
+## Quick start
+
+Set `APIFY_TOKEN` in your shell using a token from [Apify integrations](https://console.apify.com/settings/integrations). Run one command from the repository root. Each command starts a separate run.
+
+| Client | Requirement | Command |
+| --- | --- | --- |
+| [Python](examples/python/run.py) | Python 3.10+ | `python3 examples/python/run.py` |
+| [Node.js](examples/node/run.mjs) | Node.js 20+ | `node examples/node/run.mjs` |
+| [curl](examples/curl/run.sh) | Bash and curl 7.55+ | `bash examples/curl/run.sh` |
+
+Append `--dry-run` to print the input without a token or API call, or pass the path to your JSON input. For long jobs, use the [asynchronous runs API](https://docs.apify.com/api/v2/act-runs-post) and fetch the completed run's dataset. The synchronous endpoint waits up to 300 seconds.
+
+## Actor input
+
+The commands and n8n workflow use this [example input](examples/input.json):
+
+```json
+{
+  "startUrls": [
+    "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&search_type=keyword_unordered&q=protein%20powder"
+  ],
+  "maxAdsPerQuery": 10,
+  "includeAdDetails": false
+}
+```
+
+Find more options in the [hosted input form](https://apify.com/deepmine/meta-ad-library/input-schema). Set a small result limit while testing. Runs are billed under your Apify account.
+
+## MCP for Claude Desktop and Cursor
+
+These snippets launch the official [Apify MCP server](https://docs.apify.com/mcp) with `npx` and select this Actor as a tool. The MCP server requires Node.js 22 or later. Merge the `mcpServers` entry into the configuration for [Claude Desktop](mcp/claude_desktop_config.json) or [Cursor](mcp/cursor_mcp.json). Replace `YOUR_APIFY_TOKEN` in your local copy and restart the client.
+
+Example prompt:
+
+> Find up to 10 active ads for protein powder in the United States. Return advertiser, headline, and ad URL.
+
+## n8n workflow
+
+Import [workflow.json](n8n/workflow.json) in n8n. In the **Run Actor** HTTP Request node, create or select a **Header Auth** credential with name `Authorization` and value `Bearer YOUR_APIFY_TOKEN`, using your actual token. Run **Manual Trigger** to fetch the default dataset. Edit the JSON body to change the search.
+
+## Output fields
+
+This sample is a real dataset item from the November 27, 2026 benchmark, with only the fields below shown. Values vary by result.
+
+```json
+{
+  "pageName": "Just Ingredients Shop",
+  "headline": "Just Ingredients Protein Powder",
+  "adLibraryUrl": "https://www.facebook.com/ads/library/?id=1694952298821099",
+  "landingUrl": "https://justingredients.com/collections/electrolytes",
+  "format": "Video",
+  "platforms": [
+    "Facebook",
+    "Instagram",
+    "Audience Network",
+    "WhatsApp",
+    "Threads"
+  ],
+  "isActive": true,
+  "startedAt": "2026-10-08"
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `pageName` | Advertiser page name. |
+| `headline` | Ad headline when available. |
+| `adLibraryUrl` | Public link to the Ad Library record. |
+| `landingUrl` | Advertised destination when available. |
+| `format` | Reported creative format. |
+| `platforms` | Publisher platforms for the ad. |
+| `isActive` | Whether the ad is active. |
+| `startedAt` | Date the ad started. |
+
+See the [Actor page](https://apify.com/deepmine/meta-ad-library) for more fields. Apify datasets can also be exported as CSV or XLSX.
+
+## Pricing
+
+USD per 1,000 results or events, checked against [Apify pricing](https://apify.com/deepmine/meta-ad-library/pricing) on November 30, 2026 (UTC). The table uses the API's tier names. Your Apify account tier determines the rate.
+
+| Event | FREE | BRONZE | SILVER | GOLD |
+| --- | ---: | ---: | ---: | ---: |
+| Base (ads) | $0.55 | $0.45 | $0.39 | $0.29 |
+
+Optional ad details are included in the ad event. Some reach fields are available only for ads shown in particular regions. See the Store page for current rates.
+
+## Benchmark
+
+Historical Apify cloud measurements, November 27, 2026. A US protein powder search and a US Nike advertiser URL, both with ad details off. The suite targeted 10 rows per case. Times are means for reported runs; field fill is the share of selected fields that had values. N/A means there was no measurement.
+
+| Actor | Mean time | Field fill | Complete cases |
+| --- | ---: | ---: | ---: |
+| `deepmine/meta-ad-library` | 3.05 s | 80.4% | 2/2 |
+| `curious_coder/facebook-ads-library-scraper` | 7.84 s | 80.0% | 0/2 (both hit the spending cap, 20/20 rows returned) |
+| `automation-lab/facebook-ads-library` | 18.15 s | 80.4% | 2/2 |
+| `jmlp/meta-ad-library-scraper` | 6.49 s | 80.0% | 2/2 |
+
+Inspect the [historical inputs](bench/cases.json) with `python3 bench/reproduce.py --dry-run`. Run `python3 bench/reproduce.py` to replay both inputs on the current build and measure wall time and row count. Replay starts two billable runs. Times and results can change as sources update.
+
+## FAQ
+
+### Can I pass a Meta Ad Library URL directly?
+
+Yes. Put the public link in `startUrls`. For a keyword search in JSON, use `searchQueries` and `country`.
+
+### How do I include inactive ads in a keyword search?
+
+Set `activeStatus` to `all`, or use `inactive` for ads that have stopped. Availability depends on the library.
+
+### Can I see how long an ad ran?
+
+Use the start date and the `daysActive` field when available.
+
+### Are more ad details billed separately?
+
+No. `includeAdDetails` requests extra fields when available, such as EU reach for eligible ads. It makes additional requests but has no separate event price.
+
+### How much do 10,000 ads cost?
+
+The ad events cost $4.50 on BRONZE or $2.90 on GOLD.
+
+## Local checks
+
+Install `pytest` and `jsonschema`, then run `python3 -m pytest -q` with Node.js and Bash on your path. The tests use captured schema constraints and do not run the Actor. Set `COMPANION_CHECK_LIVE=1` to also compare the examples and pricing snapshot with public Apify metadata.
+
+The companion code is available under the [MIT License](LICENSE).

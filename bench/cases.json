@@ -1,0 +1,16 @@
+{
+  "us-protein-powder": {
+    "startUrls": [
+      "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&search_type=keyword_unordered&q=protein%20powder"
+    ],
+    "maxAdsPerQuery": 10,
+    "includeAdDetails": false
+  },
+  "us-nike-page": {
+    "startUrls": [
+      "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&search_type=page&view_all_page_id=15087023444"
+    ],
+    "maxAdsPerQuery": 10,
+    "includeAdDetails": false
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "actor": "deepmine/meta-ad-library",
+  "verifiedDate": "2026-11-30",
+  "input": {
+    "type": "object",
+    "properties": {
+      "searchQueries": {
+        "type": "array"
+      },
+      "advertisers": {
+        "type": "array"
+      },
+      "country": {
+        "type": "string"
+      },
+      "maxAdsPerQuery": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "includeAdDetails": {
+        "type": "boolean"
+      },
+      "onlyNewAds": {
+        "type": "boolean"
+      },
+      "includeAboutPage": {
+        "type": "boolean"
+      },
+      "includeTotalActiveAds": {
+        "type": "boolean"
+      },
+      "onlyTotal": {
+        "type": "boolean"
+      },
+      "startUrls": {
+        "type": "array"
+      },
+      "adIds": {
+        "type": "array"
+      },
+      "sortBy": {
+        "type": "string",
+        "enum": [
+          "impressions",
+          "recent"
+        ]
+      },
+      "activeStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "inactive",
+          "all"
+        ]
+      },
+      "mediaType": {
+        "type": "string",
+        "enum": [
+          "all",
+          "image",
+          "video",
+          "meme",
+          "image_and_meme",
+          "none"
+        ]
+      },
+      "adType": {
+        "type": "string",
+        "enum": [
+          "all",
+          "political_and_issue_ads",
+          "housing_ads",
+          "employment_ads",
+          "credit_ads"
+        ]
+      },
+      "countries": {
+        "type": "array"
+      },
+      "contentLanguages": {
+        "type": "array"
+      },
+      "publisherPlatforms": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "facebook",
+            "instagram",
+            "messenger",
+            "audience_network",
+            "threads",
+            "whatsapp"
+          ]
+        }
+      },
+      "exactPhrase": {
+        "type": "boolean"
+      },
+      "dateFrom": {
+        "type": "string"
+      },
+      "dateTo": {
+        "type": "string"
+      },
+      "proxyConfiguration": {
+        "type": "object"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "sampleFields": {
+    "type": "object",
+    "required": [
+      "pageName",
+      "headline",
+      "adLibraryUrl",
+      "landingUrl",
+      "format",
+      "platforms",
+      "isActive",
+      "startedAt"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "pageName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "headline": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "adLibraryUrl": {
+        "type": "string"
+      },
+      "landingUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "format": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "platforms": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "isActive": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "startedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "events": {
+    "apify-default-dataset-item": {
+      "FREE": 0.00055,
+      "BRONZE": 0.00045,
+      "SILVER": 0.00039,
+      "GOLD": 0.00029,
+      "PLATINUM": 0.00029,
+      "DIAMOND": 0.00029
+    }
+  }
+}
