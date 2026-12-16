@@ -2,7 +2,22 @@
 
 Search the public Meta Ad Library and get advertiser, creative, platform, and date fields. The Python, Node.js, curl, n8n, and MCP examples call [`deepmine/meta-ad-library`](https://apify.com/deepmine/meta-ad-library) on Apify.
 
-**GitHub topics:** `facebook-ads-library-scraper` `meta-ad-library` `facebook-ads-scraper` `ad-intelligence` `mcp-server` `n8n-workflow` `apify-actor` `competitive-intelligence`
+**GitHub topics:** `apify` `apify-actor` `web-scraping` `facebook-ads-library` `facebook-ads-scraper` `meta-ad-library` `ad-intelligence` `competitive-intelligence` `ad-spy` `mcp` `n8n`
+
+<!-- price-sync: actor=deepmine/meta-ad-library -->
+> **All-in price, checked December 15, 2026:** [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) costs $0.13 on Free and $0.10 on Business per 1,000 ads, ad details and EU reach included, with no start fee.
+>
+> For comparison, `curious_coder/facebook-ads-library-scraper` lists $0.75 on Free and $0.75 on Business per 1,000 ads, plus a start fee.
+>
+> **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/deepmine~meta-ad-library/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"searchQueries":["protein powder"],"country":"US","maxAdsPerQuery":10}'
+```
 
 ## How it works
 
