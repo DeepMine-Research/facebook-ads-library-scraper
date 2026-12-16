@@ -92,7 +92,7 @@ USD per 1,000 results or events, checked against [Apify pricing](https://apify.c
 
 | Event | FREE | BRONZE | SILVER | GOLD |
 | --- | ---: | ---: | ---: | ---: |
-| Base (ads) | $0.55 | $0.45 | $0.39 | $0.29 |
+| Base (ads) | $0.13 | $0.13 | $0.11 | $0.10 |
 
 Optional ad details are included in the ad event. Some reach fields are available only for ads shown in particular regions. See the Store page for current rates.
 
@@ -129,7 +129,7 @@ No. `includeAdDetails` requests extra fields when available, such as EU reach fo
 
 ### How much do 10,000 ads cost?
 
-The ad events cost $4.50 on BRONZE or $2.90 on GOLD.
+The ad events cost $1.30 on BRONZE or $1.00 on GOLD.
 
 ## Local checks
 
