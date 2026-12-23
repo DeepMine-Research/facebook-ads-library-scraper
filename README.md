@@ -1,14 +1,33 @@
 # Facebook Ads Library Scraper
 
+## Switch from Apify's Facebook Ads Scraper in 10 seconds
+
+**From $0.10/1K Meta ads, all-in, $0 start, no login. 34x cheaper than the most used Facebook ads library scraper on Apify.** Change one Actor ID and keep your input:
+
+```diff
+- run = client.actor("apify/facebook-ads-scraper").call(run_input=run_input)
++ run = client.actor("deepmine/meta-ad-library").call(run_input=run_input)
+```
+
+<!-- price-sync: actor=deepmine/meta-ad-library -->
+| Price per 1,000 ads | This Actor | `apify/facebook-ads-scraper` | Cheaper |
+| --- | ---: | ---: | ---: |
+| Free | **$0.13** | $5.80 | 44x |
+| Starter | **$0.13** | $5.00 | 38x |
+| Scale | **$0.11** | $4.20 | 38x |
+| Business | **$0.10** | $3.40 | 34x |
+| Start fee | **$0** | None listed | |
+
+USD per 1,000 ads, Apify Store list prices checked December 22, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
+
+**Input mapping:** `startUrls`, `resultsLimit`, `isDetailsPerAd`, `activeStatus`, `sorting` and the date filters are read as they are. Saved Curious Coder inputs (`urls`, `count`, `limitPerSource`, `scrapeAdDetails`) are read too. Ad details are in the price. Not offered: product prices from the advertiser's store.
+
+**Ready to import:** [n8n](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/n8n/meta-ads.json), [Make](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/make/meta-ads.json) and [MCP](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/mcp/meta-ads.json) files for this job, the [switch guide](https://preternix.com/switch/facebook-meta/) on [preternix.com](https://preternix.com), or [all templates](https://preternix.com/templates/).
+
 Search the public Meta Ad Library and get advertiser, creative, platform, and date fields. The Python, Node.js, curl, n8n, and MCP examples call [`deepmine/meta-ad-library`](https://apify.com/deepmine/meta-ad-library) on Apify.
 
 **GitHub topics:** `apify` `apify-actor` `web-scraping` `facebook-ads-library` `facebook-ads-scraper` `meta-ad-library` `ad-intelligence` `competitive-intelligence` `ad-spy` `mcp` `n8n`
 
-<!-- price-sync: actor=deepmine/meta-ad-library -->
-> **All-in price, checked December 15, 2026:** [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) costs $0.13 on Free and $0.10 on Business per 1,000 ads, ad details and EU reach included, with no start fee.
->
-> For comparison, `curious_coder/facebook-ads-library-scraper` lists $0.75 on Free and $0.75 on Business per 1,000 ads, plus a start fee.
->
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
 ## Copy-paste quickstart
@@ -159,9 +178,9 @@ See the [Actor page](https://apify.com/deepmine/meta-ad-library) for more fields
 
 ## Pricing
 
-USD per 1,000 results or events, checked against [Apify pricing](https://apify.com/deepmine/meta-ad-library/pricing) on December 15, 2026 (UTC). The table uses the API's tier names. Your Apify account tier determines the rate.
+USD per 1,000 results or events, checked against [Apify pricing](https://apify.com/deepmine/meta-ad-library/pricing) on December 22, 2026. Your Apify plan sets the price.
 
-| Event | FREE | BRONZE | SILVER | GOLD |
+| Event | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |
 | Base (ads) | $0.13 | $0.13 | $0.11 | $0.10 |
 
@@ -200,7 +219,7 @@ No. `includeAdDetails` requests extra fields when available, such as EU reach fo
 
 ### How much do 10,000 ads cost?
 
-The ad events cost $1.30 on BRONZE or $1.00 on GOLD.
+The ad events cost $1.30 on Starter or $1.00 on Business.
 
 ## Local checks
 
