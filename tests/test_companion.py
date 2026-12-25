@@ -35,7 +35,8 @@ COMMANDS = [
 
 def readme_blocks():
     content = (ROOT / "README.md").read_text(encoding="utf-8")
-    return [json.loads(block) for block in re.findall(r"\x60{3}json\n(.*?)\n\x60{3}", content, re.DOTALL)]
+    blocks = [json.loads(block) for block in re.findall(r"\x60{3}json\n(.*?)\n\x60{3}", content, re.DOTALL)]
+    return [block for block in blocks if not {"nodes", "mcpServers"} & set(block)]  # check_examples.py covers those
 
 
 def validate(schema, value):

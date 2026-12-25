@@ -18,7 +18,7 @@
 | Business | **$0.10** | $3.40 | 34x |
 | Start fee | **$0** | None listed | |
 
-USD per 1,000 ads, Apify Store list prices checked December 22, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
+USD per 1,000 ads, Apify Store list prices checked December 24, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
 
 **Input mapping:** `startUrls`, `resultsLimit`, `isDetailsPerAd`, `activeStatus`, `sorting` and the date filters are read as they are. Saved Curious Coder inputs (`urls`, `count`, `limitPerSource`, `scrapeAdDetails`) are read too. Ad details are in the price. Not offered: product prices from the advertiser's store.
 
@@ -29,6 +29,17 @@ Search the public Meta Ad Library and get advertiser, creative, platform, and da
 **GitHub topics:** `apify` `apify-actor` `web-scraping` `facebook-ads-library` `facebook-ads-scraper` `meta-ad-library` `ad-intelligence` `competitive-intelligence` `ad-spy` `mcp` `n8n`
 
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+### Switch from Curious Coder in 10 seconds
+
+Change the Actor ID to `deepmine/meta-ad-library`. The last column says what happens to a saved input.
+
+<!-- price-sync: ignore -->
+| You use today | Starter | Business | Cheaper | Your input |
+| --- | ---: | ---: | ---: | --- |
+| `curious_coder/facebook-ads-library-scraper` | $0.75 to **$0.13** | $0.75 to **$0.10** | **5x** | `urls`, `count` and `limitPerSource` are read as they are |
+
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out. Compare a small run with the columns your code reads before you move a schedule.
 
 ## Copy-paste quickstart
 
@@ -59,7 +70,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
 
-**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.mts`)
 
 ```typescript
 import { ApifyClient } from 'apify-client';
@@ -86,7 +97,70 @@ curl -sS -X POST "https://api.apify.com/v2/acts/wzZZyjZ3cBiGxpCix/run-sync-get-d
   -d '{"searchQueries":["protein powder"],"country":"US","maxAdsPerQuery":10}'
 ```
 
-Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+**n8n** (copy the block, click the canvas, press Ctrl+V)
+
+```json
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/wzZZyjZ3cBiGxpCix/run-sync-get-dataset-items?maxTotalChargeUsd=0.05",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"searchQueries\":[\"protein powder\"],\"country\":\"US\",\"maxAdsPerQuery\":10}",
+        "options": {
+          "timeout": 310000
+        }
+      },
+      "id": "c480ec3a-3ff1-5b08-96bd-c234ea5ce162",
+      "name": "Meta Ad Library",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {}
+}
+```
+
+Open the node and create a **Bearer Auth** credential with your Apify token. Every result row becomes one n8n item.
+
+**Make** (add the **HTTP** app, module **Make a request**)
+
+| Setting | Value |
+| --- | --- |
+| URL | `https://api.apify.com/v2/acts/wzZZyjZ3cBiGxpCix/run-sync-get-dataset-items?maxTotalChargeUsd=0.05` |
+| Method | `POST` |
+| Header | Name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` |
+| Body type | `Raw`, content type `JSON (application/json)` |
+| Request content | `{"searchQueries":["protein powder"],"country":"US","maxAdsPerQuery":10}` |
+| Parse response | `Yes` |
+| Timeout | `300` |
+
+Add an **Iterator** on `Data` to get one bundle per row. The n8n node and the Make module wait up to 5 minutes. For longer runs, start the run with `/runs` and read its dataset when it has finished.
+
+**Claude, Cursor and other MCP clients** (sign in to Apify when asked)
+
+```json
+{
+  "mcpServers": {
+    "apify-meta-ad-library": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/meta-ad-library"
+    }
+  }
+}
+```
+
+`call-actor` is the tool that accepts a spend cap, so ask your assistant to cap the run at $0.05.
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 24, 2026:
 
 - [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 active US ads for one keyword.
 - [`advertiser-active-ads.json`](examples/presets/advertiser-active-ads.json): 25 active ads from one advertiser Page ID, with ad details.
@@ -178,7 +252,7 @@ See the [Actor page](https://apify.com/deepmine/meta-ad-library) for more fields
 
 ## Pricing
 
-USD per 1,000 results or events, checked against [Apify pricing](https://apify.com/deepmine/meta-ad-library/pricing) on December 22, 2026. Your Apify plan sets the price.
+USD per 1,000 results or events, checked against [Apify pricing](https://apify.com/deepmine/meta-ad-library/pricing) on December 24, 2026. Your Apify plan sets the price.
 
 | Event | Free | Starter | Scale | Business |
 | --- | ---: | ---: | ---: | ---: |
